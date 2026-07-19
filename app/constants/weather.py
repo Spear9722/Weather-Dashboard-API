@@ -1,0 +1,45 @@
+from datetime import timedelta
+from app.models.historical_weather import HistoricalPeriod
+
+PERIOD_RANGES = {
+    HistoricalPeriod.DECADE: timedelta(days=365 * 10),
+    HistoricalPeriod.FIVE_YEARS: timedelta(days=365 * 5),
+    HistoricalPeriod.YEAR: timedelta(days=365),
+    HistoricalPeriod.SIX_MONTHS: timedelta(days=182),
+    HistoricalPeriod.THREE_MONTHS: timedelta(days=90),
+    HistoricalPeriod.MONTH: timedelta(days=30),
+    HistoricalPeriod.TWO_WEEKS: timedelta(days=14),
+    HistoricalPeriod.TEN_DAYS: timedelta(days=10),
+    HistoricalPeriod.WEEK: timedelta(days=7),
+}
+
+WEATHER_CODE_MAP = {
+    0: "Clear Sky",
+    1: "Mainly Clear",
+    2: "Partly Cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing Rime Fog",
+    51: "Light Drizzle",
+    53: "Moderate Drizzle",
+    55: "Dense Drizzle",
+    56: "Freezing Drizzle",
+    57: "Dense Freezing Drizzle",
+    61: "Slight Rain",
+    63: "Moderate Rain",
+    65: "Heavy Rain",
+    66: "Freezing Rain",
+    67: "Heavy Freezing Rain",
+    71: "Slight Snow",
+    73: "Moderate Snow",
+    75: "Heavy Snow",
+    77: "Snow Grains",
+    80: "Rain Showers",
+    81: "Heavy Rain Showers",
+    82: "Violent Rain Showers",
+    85: "Snow Showers",
+    86: "Heavy Snow Showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with Hail",
+    99: "Severe Thunderstorm with Hail",
+}
